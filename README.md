@@ -5,6 +5,7 @@
 <h3 align="center">What if the biggest structures in space were never launched, but grown in orbit from a single wire?</h3>
 
 <p align="center">
+  <a href="https://github.com/ricktimmis/Stella-Forge/actions/workflows/ci.yml"><img alt="CI status" src="https://github.com/ricktimmis/Stella-Forge/actions/workflows/ci.yml/badge.svg?branch=main"></a>
   <a href="LICENSE"><img alt="Licence: Apache 2.0" src="https://img.shields.io/badge/licence-Apache%202.0-blue.svg"></a>
   <img alt="Status: concept" src="https://img.shields.io/badge/status-concept-orange.svg">
   <img alt="Technology readiness level 1" src="https://img.shields.io/badge/TRL-1-red.svg">
