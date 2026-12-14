@@ -1,0 +1,157 @@
+# Stella Forge open data schema (issue #5)
+#
+# JSON Schema (draft 2020-12), written in YAML, for simulation inputs and results.
+# Units are part of each key name (for example `_mm`, `_K`, `_W_mK`), so a value is
+# never ambiguous. Every input file, such as fea_config.yaml, should validate against
+# this schema. The `results` section is optional: an input file has none until the
+# solver has run.
+
+$schema: "https://json-schema.org/draft/2020-12/schema"
+$id: "https://github.com/ricktimmis/Stella-Forge/artifacts.sim/data_schema.yaml"
+title: "Stella Forge simulation data"
+description: >-
+  Material inputs, boundary conditions and results for Stella Forge thermal simulations.
+type: object
+required:
+  - simulation
+  - material_properties
+  - boundary_conditions
+additionalProperties: false
+
+properties:
+  simulation:
+    $ref: "#/$defs/simulation"
+  material_properties:
+    $ref: "#/$defs/material_properties"
+  boundary_conditions:
+    $ref: "#/$defs/boundary_conditions"
+  results:
+    $ref: "#/$defs/results"
+  workflow_goal:
+    type: string
+    description: "Plain-language statement of what the simulation is meant to establish."
+
+$defs:
+  positive_number:
+    type: number
+    exclusiveMinimum: 0
+
+  simulation:
+    type: object
+    description: "What is being simulated and its geometry."
+    required: [type, feature, length_mm, bead_thickness_mm]
+    additionalProperties: false
+    properties:
+      type:
+        type: string
+        minLength: 1
+        description: "Analysis type."
+        examples: ["SteadyState"]
+      feature:
+        type: string
+        minLength: 1
+        description: "The printed feature being modelled."
+        examples: ["WeldBead"]
+      length_mm:
+        $ref: "#/$defs/positive_number"
+        description: "Length of the modelled feature, in millimetres."
+      bead_thickness_mm:
+        $ref: "#/$defs/positive_number"
+        description: "Thickness of the deposited bead, in millimetres."
+
+  material_properties:
+    type: object
+    description: "Thermophysical properties of the feedstock material."
+    required:
+      - material
+      - density_kg_m3
+      - specific_heat_J_kgK
+      - thermal_conductivity_W_mK
+      - melting_point_K
+    additionalProperties: false
+    properties:
+      material:
+        type: string
+        minLength: 1
+        description: "Material name or identifier."
+        examples: ["Cr-Steel_Estimated"]
+      density_kg_m3:
+        $ref: "#/$defs/positive_number"
+        description: "Density (rho), in kg/m^3."
+      specific_heat_J_kgK:
+        $ref: "#/$defs/positive_number"
+        description: "Specific heat capacity (Cp), in J/(kg K)."
+      thermal_conductivity_W_mK:
+        $ref: "#/$defs/positive_number"
+        description: "Thermal conductivity (k), in W/(m K)."
+      melting_point_K:
+        $ref: "#/$defs/positive_number"
+        description: "Melting point (Tm), in kelvin."
+
+  boundary_conditions:
+    type: object
+    description: "Heat input and heat loss at the boundaries of the model."
+    required:
+      - deposition_flux_W_per_mm2
+      - coupling_coefficient_W_m2K
+      - external_emissivity
+      - external_sink_temp_K
+    additionalProperties: false
+    properties:
+      deposition_flux_W_per_mm2:
+        $ref: "#/$defs/positive_number"
+        description: "Heat flux delivered at the deposition point (Q_in), in W/mm^2."
+      coupling_coefficient_W_m2K:
+        type: number
+        minimum: 0
+        description: "Heat transfer coefficient to the substrate (h_coupling), in W/(m^2 K)."
+      external_emissivity:
+        type: number
+        minimum: 0
+        maximum: 1
+        description: "Surface emissivity for radiative loss (epsilon), between 0 and 1."
+      external_sink_temp_K:
+        type: number
+        minimum: 0
+        description: "Radiative sink temperature of the surroundings (T_orbit), in kelvin."
+
+  results:
+    type: object
+    description: >-
+      Solver outputs. Proposed format for review: a temperature profile along the
+      feature and the maximum sustained print velocity.
+    required: [temperature_profile, max_print_velocity_mm_s]
+    additionalProperties: false
+    properties:
+      temperature_profile:
+        type: array
+        description: "Temperature along the feature, T(x), ordered by x."
+        minItems: 2
+        items:
+          type: object
+          required: [x_mm, T_K]
+          additionalProperties: false
+          properties:
+            x_mm:
+              type: number
+              minimum: 0
+              description: "Position along the feature, in millimetres."
+            T_K:
+              type: number
+              minimum: 0
+              description: "Temperature at that position, in kelvin."
+      max_print_velocity_mm_s:
+        type: number
+        minimum: 0
+        description: "Maximum sustained print velocity that keeps the profile stable, in mm/s."
+      solver:
+        type: object
+        description: "Optional details of the solver run that produced these results."
+        additionalProperties: true
+        properties:
+          name:
+            type: string
+          version:
+            type: string
+          converged:
+            type: boolean
