@@ -12,6 +12,10 @@ A small liquid bead travels with the head.
 
 The wire is heated in the stickout by its own resistance, the same I²R you feel when a stainless stickout starts to glow. That resistive heating is meant to do most of the melting. A low-power laser holds the puddle and the liquid bridge: it keeps the bead from balling or snapping. It is not a keyhole welding laser, and it is not there to melt the wire on its own.
 
+There is no welding arc. In MIG and MAG the metal crosses an electrical plasma, and spatter is what that crossing throws off. In short-circuit transfer the bridge necks, the arc re-strikes, and the pinch throws droplets. In globular transfer the drop grows larger than the wire and the arc flings it. This head does not do that. The wire arrives hot from the stickout and joins a small liquid bead that the laser is holding. There is no plasma column between the wire and the work, so there is no arc re-strike and no arc pressure on a transferring drop. That is an advantage of the process as designed. It has not been measured.
+
+Two other ways of throwing metal are still open, and they are not MIG spatter. If the puddle boils, vapour recoil can kick a droplet off. Staying out of keyhole, and below the vapour limit for the alloy, is how that is avoided, and it is unproven (REQ-PRC-005, RSK-004). If the liquid bridge snaps, it can throw a drop, the way a filler that breaks free of a TIG puddle can flick. Keeping that bridge is the laser's job (REQ-PRC-004, RSK-010). A fault arc at the electrical return, if that contact breaks, is a different event. It is not the welding arc, and it is still a risk (RSK-003).
+
 The head does not heat a long length of bead in one go. In `artifacts.sim/fea_config.yaml` the feature length is 100 mm. That is the length of the run being talked about, the way a coupon has a length. It is not the length of the puddle. A calculation that heats all 100 mm at once is a torch left sitting still until the coupon is one temperature. That calculation cannot tell you a travel speed, and it is not this process.
 
 ## Bench language and specification language
@@ -21,6 +25,7 @@ The head does not heat a long length of bead in one go. In `artifacts.sim/fea_co
 | Wire diameter and wire-feed speed | Grams per second to be melted |
 | Stickout current heating the wire before it reaches the puddle | Resistive heating. This is the bulk of the melting energy (REQ-PRC-002). |
 | A small, stable puddle, not a keyhole | The low-power laser, holding the liquid bridge (REQ-PRC-003, REQ-PRC-004). |
+| MIG spatter from the arc | Absent by design. There is no plasma column transferring the metal (REQ-PRC-009). A boiling puddle or a snapped bridge can still throw a droplet. |
 | Travel speed | How that power is spread along the joint, in kJ/mm |
 | Preheat on the metal ahead of the puddle | The leading contact shoes |
 | A chill on the bead just laid, and the wait before you come back | The trailing shoes, and the buffer time between passes |

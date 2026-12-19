@@ -27,7 +27,7 @@ The head travels pre-heater first along the workpiece.
 | Zone | What it does | What it is not |
 | --- | --- | --- |
 | 1. Pre-heater | Contact pads warm the substrate ahead of the bead by conduction. | Not a radiant heater, and not the electrical return. |
-| 2. Deposition | Resistive heating of the wire does the bulk of the melting. A low-power laser holds the melt pool and the liquid bridge. | Not a high-power laser that melts the wire on its own, and not an electron beam. Electron-beam freeform fabrication remains the comparison in [docs/partnering/02-technical-differentiation.md](docs/partnering/02-technical-differentiation.md). |
+| 2. Deposition | Resistive heating of the wire does the bulk of the melting. A low-power laser holds the melt pool and the liquid bridge. Metal joins the bead through that bridge. | Not an electrical welding arc, so arc-transfer spatter is not part of the process (REQ-PRC-009). Not a high-power laser that melts the wire on its own, and not an electron beam. Electron-beam freeform fabrication remains the comparison in [docs/partnering/02-technical-differentiation.md](docs/partnering/02-technical-differentiation.md). |
 | 3. Cooler | Contact pads trail on the fresh bead and extract heat, to set the cooling rate. | Not a refrigerator. It is the hot side of the recuperator. |
 
 Current enters the wire through a contact tip ahead of the melt. It returns through a separate contact on the workpiece. The thermal pads do not carry that current. A sliding return in vacuum can arc, and the pad material that conducts heat well is not automatically the material that should carry current (REQ-PRC-007).

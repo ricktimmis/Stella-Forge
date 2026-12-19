@@ -43,7 +43,7 @@ Stella Forge deliberately does one thing: it prints **curved shells** (spherical
 | Design choice | What it means |
 | --- | --- |
 | **Wire only** | No powder to contain in microgravity, no flux, no shielding gas to carry. |
-| **Resistive heat plus a low-power laser** | Joule heating of the wire does the bulk of the work. A low-power laser controls the melt pool and keeps the liquid bridge between wire and workpiece stable. |
+| **Resistive heat plus a low-power laser** | Joule heating of the wire does the bulk of the work. A low-power laser holds a small liquid bead and the bridge to the wire. Metal is not transferred across an electrical arc, so MIG arc-spatter is not part of this process. A boiling pool or a snapped bridge can still throw a droplet. |
 | **Conformal three-zone head** | A head that wraps or follows the curved surface: a contact **pre-heater**, a **deposition zone** and a contact **cooler**. The head moves pre-heater first, so the cooler trails over the freshly deposited bead. |
 | **Closed-loop heat recovery** | Heat extracted by the cooler is passed back to the pre-heater, by heat pipe, conductive path or small loop, reducing the net power drawn from the solar arrays. |
 | **Curved shapes only** | No sharp corners, simpler tool paths, fewer residual-stress concentrations and continuous contact between head and workpiece. |
