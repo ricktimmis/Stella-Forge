@@ -4,7 +4,7 @@
 
 This is the single configuration that thermal models, the vacuum breadboard and design arguments use, unless a study says how it departs from it. It is a concept definition at TRL 1. No value in it has been measured, and none is a performance claim.
 
-The numbered requirements are in [REQUIREMENTS.md](REQUIREMENTS.md). This file says which physical arrangement those requirements refer to. [modeling_spec.md](modeling_spec.md) says how the first models represent it.
+The numbered requirements are in [REQUIREMENTS.md](REQUIREMENTS.md). This file says which physical arrangement those requirements refer to. [modeling_spec.md](modeling_spec.md) says how the first models represent it. [For welders and hands-on engineers](docs/for-welders.md) says the same arrangement in bench language.
 
 ## Near-term product
 

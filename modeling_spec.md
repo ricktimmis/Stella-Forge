@@ -4,7 +4,7 @@
 
 TRL 1. Nothing in this file has been solved, measured or claimed as performance. `artifacts.sim/fea_config.yaml` is an input sketch of estimates and assumptions. The repository has a schema and a loader. It does not yet have a thermal solver.
 
-The arrangement being modelled is the [reference configuration](REFERENCE_CONFIGURATION.md). Requirements are in [REQUIREMENTS.md](REQUIREMENTS.md).
+The arrangement being modelled is the [reference configuration](REFERENCE_CONFIGURATION.md). Requirements are in [REQUIREMENTS.md](REQUIREMENTS.md). If you weld for a living and you do not model for a living, read [For welders and hands-on engineers](docs/for-welders.md) first. It is the same process in bench language, including a shop-sized illustration. The illustration is not an input to the solver.
 
 ## Cases
 
@@ -19,7 +19,7 @@ Both cases use the baseline chromium steel. A study of another alloy is a depart
 
 ## Geometry in the input file
 
-`fea_config.yaml` sets a feature length of 100 mm and a bead thickness of 0.7 mm. Those are assumptions about the modelled feature, not measured bead dimensions.
+`fea_config.yaml` sets a feature length of 100 mm and a bead thickness of 0.7 mm. Those are assumptions about the modelled feature, not measured bead dimensions. The 100 mm is the length of the run, not the length of the liquid pool. The pool is a small bead moving with the head. Heating that whole length at once is not the process. See [For welders and hands-on engineers](docs/for-welders.md).
 
 The file does not record wire diameter, spot area, contact area or curvature. Those omissions are GitHub issue #22. Until they are filled, an energy balance cannot be closed. Do not invent them inside a solver script and leave the input file unchanged.
 

@@ -100,6 +100,7 @@ Please start with the **[contribution guidelines](CONTRIBUTING.md)**. If you hav
 
 **Good places to begin**
 
+- [For welders and hands-on engineers](docs/for-welders.md) says what the moving bead is, in bench language, and works a shop-sized illustration. The numbers there are assumptions, not results.
 - The [reference configuration](REFERENCE_CONFIGURATION.md) names the baseline alloy, the head contacts and the breadboard simplifications. The [modelling specification](modeling_spec.md) says how the first bead models represent them. The [risk register](RISKS.md) records what those models and tests are for.
 - The [issue plan](ISSUE_PLAN.md) points at the open GitHub issues for the bead models and the heat-recovery loop.
 - The [simulation configuration](artifacts.sim/) holds the first input sketch. Its values are estimates and assumptions.
@@ -113,6 +114,7 @@ Please start with the **[contribution guidelines](CONTRIBUTING.md)**. If you hav
 | [`REQUIREMENTS.md`](REQUIREMENTS.md) | Numbered requirements baseline |
 | [`REFERENCE_CONFIGURATION.md`](REFERENCE_CONFIGURATION.md) | Baseline alloy, head, contacts and breadboard simplification |
 | [`modeling_spec.md`](modeling_spec.md) | Single-bead thermal modelling specification |
+| [`docs/for-welders.md`](docs/for-welders.md) | The same bead, in bench language, for hands-on engineers |
 | [`RISKS.md`](RISKS.md) | Risk register |
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) | How to contribute |
 | [`ISSUE_PLAN.md`](ISSUE_PLAN.md) | Where the early plan items went, and which description wins if they disagree |

@@ -7,7 +7,7 @@ Thank you for your interest. Stella Forge is an open concept, under the Apache 2
 ## Ways to help
 
 - **Thermal and simulation work**: steady-state and transient bead models, the heat-recovery loop.
-- **Welding and vacuum**: literature reviews, test plans, chamber requirements.
+- **Welding and vacuum**: literature reviews, test plans, chamber requirements. [For welders and hands-on engineers](docs/for-welders.md) is the way in if you run beads and do not write thermal models.
 - **Materials**: sourced properties for candidate wire alloys.
 - **Software**: Python tooling, data schema, CI.
 - **Hardware and motion**: contact-head breadboard concepts, tool paths for curved shells.
@@ -17,7 +17,7 @@ Look for issues labelled `good first issue` or `help wanted`.
 
 ## How to contribute
 
-1. Read the [README](README.md) and, where relevant, [REQUIREMENTS.md](REQUIREMENTS.md), the [reference configuration](REFERENCE_CONFIGURATION.md), [modeling_spec.md](modeling_spec.md) and [RISKS.md](RISKS.md).
+1. Read the [README](README.md) and, where relevant, [REQUIREMENTS.md](REQUIREMENTS.md), the [reference configuration](REFERENCE_CONFIGURATION.md), [modeling_spec.md](modeling_spec.md), [For welders and hands-on engineers](docs/for-welders.md) and [RISKS.md](RISKS.md).
 2. Find or open an issue, and comment to say you are picking it up.
 3. For bigger changes to the design, process or architecture, open a **design proposal** first, and give it a risk rating from 1 (lowest) to 5 (highest). Stella Farnham (Project Lead) and Rick Timmis (design authority) both review design proposals before work starts. Proposals at risk 1–3 may be decided by Stella; proposals at risk 4–5 must also have Rick's agreement.
 4. Fork, branch (`area/short-description`), and open a pull request using the template.
