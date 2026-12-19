@@ -91,11 +91,11 @@ What the deposition process is and must not rely on.
 ### REQ-PRC-005 Peak temperature limit
 
 - **Statement:** The process shall keep peak temperatures below the regimes that produce significant metal vapour or spatter.
-- **Rationale:** Vacuum removes oxidation but raises evaporation rates, so the process window has to stay clear of significant vapour and spatter.
+- **Rationale:** Vacuum removes oxidation but raises evaporation rates, so the process window has to stay clear of significant vapour and spatter. The model expresses the liquid bead as a temperature window: above the liquidity point (`melting_point_K`) and below the boiling point (`boiling_point_K`). The boiling point is an upper bound, not a target. In hard vacuum, unacceptable evaporation can begin below it, and that tighter limit is still TBD.
 - **Source:** [WP §2 Process Physics Notes]; [WP §6]
 - **Basis:** Stated
 - **Status:** Concept (TRL 1), unverified
-- **Verification intent:** Analysis (thermal models); Test (breadboard). Temperature limit per alloy: TBD (to be set by thermal models / breadboard).
+- **Verification intent:** Analysis (thermal models report peak puddle temperature against `melting_point_K` and `boiling_point_K`); Test (breadboard). Vacuum vapour-limit temperature inside that window, per alloy: TBD (to be set by thermal models / breadboard).
 
 ### REQ-PRC-006 Defined process window
 
@@ -546,3 +546,4 @@ What the project needs in order to be taken seriously by funders and partners. T
 | 0.1 | December 2026 | First baseline, drafted for design authority review (GitHub issue #1). |
 | 0.2 | December 2026 | Derived requirements for the electrical return (REQ-PRC-007), the laser optic (REQ-PRC-008), conductance and cold-welding as one problem (REQ-HEAD-009), recuperator accounting (REQ-THM-006), and a single reference configuration (REQ-SCI-010). Rationale clarified for the straight-bead-first model and for un-clamping as a breadboard state. |
 | 0.3 | December 2026 | Derived requirement REQ-PRC-009: metal joins through the laser-held bridge and is not transferred across an electrical arc. Arc-transfer spatter is designed out. Vapour recoil and a snapped bridge remain open. |
+| 0.4 | December 2026 | Puddle temperature window. `boiling_point_K` is the upper bound and `melting_point_K` is the liquidity point. The vacuum vapour limit inside that window remains TBD. |

@@ -100,6 +100,14 @@ def test_out_of_range_value_is_rejected(
     assert errors[0].startswith(f"{section}.{field}:")
 
 
+def test_puddle_window_requires_boiling_above_liquidity(config: dict, schema: dict) -> None:
+    material = config["material_properties"]
+    assert material["boiling_point_K"] > material["melting_point_K"]
+    material["boiling_point_K"] = material["melting_point_K"]
+    errors = errors_for(config, schema)
+    assert any("boiling_point_K must be greater than melting_point_K" in error for error in errors)
+
+
 def test_misspelt_key_is_rejected(config: dict, schema: dict) -> None:
     config["material_properties"]["densty_kg_m3"] = 7800.0
     errors = errors_for(config, schema)

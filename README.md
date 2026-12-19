@@ -166,7 +166,7 @@ Lint and formatting settings live in `pyproject.toml`. Please make sure `ruff ch
 Simulation inputs and results share one open format, defined in [`artifacts.sim/data_schema.yaml`](artifacts.sim/data_schema.yaml) as JSON Schema (draft 2020-12). It covers:
 
 - **`simulation`**: the analysis type, the feature being modelled and its geometry
-- **`material_properties`**: density, specific heat, thermal conductivity and melting point
+- **`material_properties`**: density, specific heat, thermal conductivity, liquidity point and boiling point. The puddle temperature has to sit strictly between those two temperatures.
 - **`boundary_conditions`**: deposition heat flux, substrate coupling, emissivity and sink temperature
 - **`results`** (optional): the temperature profile along the feature and the maximum sustained print velocity
 

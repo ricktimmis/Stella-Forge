@@ -66,7 +66,7 @@ No figures exist yet. The studies have to produce these, each labelled as simula
 - Travel speed and peak temperature for the baseline alloy.
 - Heat flow through the pre-heater pads and the cooler pads.
 - Recovered power against preheat level, beside a no-recovery case.
-- Whether the peak stays clear of significant vapour and spatter.
+- Whether the peak puddle temperature stays above the liquidity point and below the boiling point in the input file. The boiling point is a ceiling. In vacuum the useful limit is lower, and that tighter value is not yet set.
 - Evidence of cold-welding, galling or arcing at the contacts after repeated motion in vacuum.
 
 ## Departures

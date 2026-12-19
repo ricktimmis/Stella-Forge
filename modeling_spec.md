@@ -33,7 +33,8 @@ Every value below is copied from `artifacts.sim/fea_config.yaml`. Estimated mean
 | `density_kg_m3` | 7800 | Estimated | Use it above the melting point without saying the property is constant. |
 | `specific_heat_J_kgK` | 500 | Estimated | Use it as the latent heat. Latent heat is a separate term and is not in the file. |
 | `thermal_conductivity_W_mK` | 20 | Estimated | Treat 20 W/(m·K) as true near the melt. Conductivity of these steels changes with temperature. |
-| `melting_point_K` | 1673 | Estimated | Treat a single temperature as the solidus and the liquidus. |
+| `melting_point_K` | 1673 | Estimated | Treat it as a measured liquidus, or as both the solidus and the liquidus. It is the lower bound of the liquid window, about 1400°C. |
+| `boiling_point_K` | 3134 | Estimated | Treat it as a boiling point of stainless steel, or as a temperature to aim at. It is the upper bound, about 2861°C, taken from the 1-atmosphere boiling point of pure iron. An alloy does not have one boiling point. In vacuum, evaporation is serious below this. |
 | `deposition_flux_W_per_mm2` | 2000 | Assumed | Convert it to watts. The schema has no spot area. As an illustration of the unit only, 2000 W/mm² over 1 mm² is 2 kW, which is a high-power laser spot and not the low-power control laser in REQ-PRC-003. |
 | `coupling_coefficient_W_m2K` | 15000 | Assumed | Treat it as known contact conductance. The file has no contact pressure, and vacuum conductance depends on pressure, roughness and surface film (REQ-HEAD-009). |
 | `external_emissivity` | 0.6 | Estimated | Spend the study on the sink temperature. For a small bead, conduction into the coupon dominates radiation until the surface is very hot. |
@@ -42,6 +43,23 @@ Every value below is copied from `artifacts.sim/fea_config.yaml`. Estimated mean
 Constant properties are acceptable in Case A if the output says they are constant. The deposition term has to be a moving source. A static flux applied along the whole 100 mm bead produces an equilibrium temperature. It does not produce a travel speed. `workflow_goal` in the input file asks for a maximum sustained print velocity, and a static solve cannot answer that.
 
 Melt energy is not in the recovered-heat term. Heating the wire, melting it, and warming the substrate are three accounts (REQ-THM-006).
+
+## Puddle temperature window
+
+The liquid bead exists only between two temperatures (REQ-PRC-005).
+
+| Bound | Parameter | What it means |
+| --- | --- | --- |
+| Lower | `melting_point_K`, 1673 K, about 1400°C | Liquidity point. At or below this the puddle is not fully liquid. For an alloy the proper lower bound is the liquidus. This single estimate stands in until a grade is cited. |
+| Upper | `boiling_point_K`, 3134 K, about 2861°C | Boiling. At or above this the puddle is taken to have boiled. The number is the commonly tabulated 1-atmosphere boiling point of pure iron, about 3134 K. It is not a boiling point of the chromium steel. |
+
+A result is inside the window only when the peak puddle temperature sits strictly between them:
+
+`melting_point_K` < T_peak < `boiling_point_K`
+
+A peak on or below 1673 K is not a bead. A peak on or above 3134 K is a boiled puddle, which is the ejection path in RSK-004. The schema rejects an input file in which the boiling point is not above the liquidity point.
+
+In hard vacuum the upper bound is a ceiling, not a safe operating temperature. Boiling point is the temperature at which the vapour pressure reaches 1 atmosphere. Chamber pressure is far below that, so the alloy can throw vapour, and vapour-recoil droplets, while it is still well below `boiling_point_K`. When a vapour-limit temperature is cited for the baseline alloy (issue #9) it becomes the enforced upper bound. It has to stay below `boiling_point_K` and above `melting_point_K`. Until that citation exists, models report the peak against both ends of this window and do not treat 3134 K as the temperature to aim for.
 
 ## Steady state
 
@@ -55,7 +73,7 @@ Case A, steady in the frame that moves with the head.
 Outputs, labelled simulated:
 
 - Temperature along the coupon, T(x), in the moving frame.
-- Travel speed at which the peak stays below the vapour limit for this alloy. The limit itself is TBD (REQ-PRC-005).
+- Travel speed at which the peak puddle temperature stays inside the window: above `melting_point_K` and below `boiling_point_K`. The tighter vacuum vapour limit inside that window is still TBD (REQ-PRC-005, issue #9).
 - Heat flow into the pre-heater pads and out of the cooler pads.
 
 GitHub issue #6 asks for a reproducible script and these profiles. The curved substrate in that issue is Case B, run with the same power and the same pads after Case A exists.
