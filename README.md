@@ -109,7 +109,7 @@ Please start with the **[contribution guidelines](CONTRIBUTING.md)**. If you hav
 | [`VISION.md`](VISION.md) | The long-term, futuristic vision and mission |
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) | How to contribute |
 | [`ISSUE_PLAN.md`](ISSUE_PLAN.md) | Candidate modelling and infrastructure issues |
-| [`artifacts.sim/`](artifacts.sim/) | Simulation configuration and results script |
+| [`artifacts.sim/`](artifacts.sim/) | Simulation configuration, results script and the open data schema |
 | [`src/stella_forge/`](src/stella_forge/) | Python package for simulation and tooling code |
 | [`tests/`](tests/) | Automated tests, run with pytest |
 | [`pyproject.toml`](pyproject.toml) | Python packaging, dependencies, and lint and test settings |
@@ -151,6 +151,36 @@ pytest                  # run the tests
 ```
 
 Lint and formatting settings live in `pyproject.toml`. Please make sure `ruff check`, `ruff format --check` and `pytest` all pass before opening a pull request.
+
+## Simulation data schema
+
+Simulation inputs and results share one open format, defined in [`artifacts.sim/data_schema.yaml`](artifacts.sim/data_schema.yaml) as JSON Schema (draft 2020-12). It covers:
+
+- **`simulation`**: the analysis type, the feature being modelled and its geometry
+- **`material_properties`**: density, specific heat, thermal conductivity and melting point
+- **`boundary_conditions`**: deposition heat flux, substrate coupling, emissivity and sink temperature
+- **`results`** (optional): the temperature profile along the feature and the maximum sustained print velocity
+
+Units are part of each key name, for example `length_mm`, `melting_point_K` or `thermal_conductivity_W_mK`. Keys the schema does not recognise are rejected, so a misspelt key is caught rather than silently ignored.
+
+To check a file against the schema, with the environment from [Running locally](#running-locally) active:
+
+```bash
+python -m stella_forge.schema artifacts.sim/fea_config.yaml
+```
+
+The command prints `valid` for each file that passes. Otherwise it lists every problem with the path to the field, for example `boundary_conditions.external_emissivity: 1.5 is greater than the maximum of 1`, and exits with status 1.
+
+To load a validated file in Python:
+
+```python
+from stella_forge.schema import load_config
+
+config = load_config("artifacts.sim/fea_config.yaml")
+density = config["material_properties"]["density_kg_m3"]
+```
+
+If you add a new parameter, add it to the schema in the same pull request.
 
 ## The white paper
 
