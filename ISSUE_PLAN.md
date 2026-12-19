@@ -1,35 +1,35 @@
-# Project Issue Plan: Stella Forge (v0.2)
+# Project issue plan
 
-This plan formalizes the development pipeline by breaking down the thermal and mechanical modeling into actionable, open-source issues. These issues are candidates for community contribution.
+GitHub issues are the live list. This file says what the early plan items became, and which description to use when an old note disagrees with the reference configuration.
 
-## 🎯 Goal
-Transition from concept to verifiable, simulated baseline for Stella Forge.
+The arrangement under study is [REFERENCE_CONFIGURATION.md](REFERENCE_CONFIGURATION.md). How the first models represent it is [modeling_spec.md](modeling_spec.md).
 
-## 🛠 Issue Breakdown: Technical Modeling (High Priority)
+## Goal
 
-### #1: FEA Model Setup - Steady-State Printing Phase
-*   **Description:** Create the baseline geometry and BCs for continuous operation. Focus on establishing the thermal equilibrium of a steady $100\text{mm}$ weld bead.
-*   **Requirements:** Input alloy properties ($\rho, \text{C}_\text{p}, k, T_m$); define the heat flux ($\text{W/mm}^2$); implement the $h_{coupling}$ boundary condition reflecting the heat-transferring copper clamps.
-*   **Expected Output:** Simulation results showing stable $\text{T}(x)$ profiles and maximum sustained print velocity.
+A simulated baseline that can be checked, with every figure labelled as an assumption or a simulation. No measured performance is claimed.
 
-### #2: FEA Model Setup - Transient Transition Phase
-*   **Description:** Model the dynamic cycle—the transition from the active deposition phase to the un-clamped travel phase.
-*   **Requirements:** Must integrate an instantaneous removal of heat flux upon un-clamping; accurately model the thermal inertia and time lag of the clamping system.
-*   **Expected Output:** Data showing thermal shock profiles and proving the required thermal buffer time between successive prints.
+## Technical modelling
 
-### #3: Thermal Validation - Integrated Heat Loop
-*   **Description:** Focus solely on the closed-loop heat management system. Validate the thermal efficiency of heat moving from the Cooler to the Pre-heater using a simplified system model.
-*   **Requirements:** Must define the efficiency of the simulated heat pipe/conduction link; compare net power demand against ideal thermodynamic limits.
-*   **Expected Output:** Efficiency metrics ($\eta$) for the heat recovery system under various load scenarios.
+### Steady bead (GitHub issue #6)
 
-## 🏗 Issue Breakdown: Infrastructure & Standards (Medium Priority)
+A moving-source model of one bead, straight coupon first, curved substrate second. Outputs are T(x) in the frame of the head, travel speed, peak temperature and pad heat flows.
 
-### #4: Open-Source Data Schema & API
-*   **Description:** Define the standardized format for sharing simulation data. This allows external contributors to interface with the models without needing to replicate data structures.
-*   **Requirements:** Define JSON/YAML schemas for material input parameters, BC definitions, and final result outputs.
-*   **Expected Output:** A formal `data_schema.yaml` file and starter scripts for data ingestion.
+The old wording of this item asked for thermal equilibrium of a static 100 mm bead, with copper clamps as the coupling. A static flux cannot produce a travel speed. Copper shoes are allowed on the breadboard coupon. They are not the flight pad, and they are not the electrical return. See the modelling specification.
 
-### #5: Code Repository Initialization
-*   **Description:** Set up the core Git structure, establish CI/CD for simulation code, and create templates for new contributors.
-*   **Requirements:** Initialize basic Python project structure; implement environment management ($\text{venv}$); integrate tools for static code analysis.
-*   **Expected Output:** A functional, templated repository ready for contribution.
+### Deposition-to-travel transient (GitHub issue #7)
+
+Time-dependent passage from deposition to travel. The traveling head stays in contact. The breadboard may un-clamp its shoes between passes. A script says which of the two it is. Buffer time is an output, with the assumptions stated.
+
+### Heat-recovery loop (GitHub issue #8)
+
+Lumped comparison of a heat pipe, a conductive path and a small loop against a no-recovery case. Recovered power is reported against preheat level. Melt energy is a separate account.
+
+## Infrastructure
+
+| Plan item | GitHub issue | State |
+| --- | --- | --- |
+| Open data schema | [#5](https://github.com/ricktimmis/Stella-Forge/issues/5) | Closed. Schema and loader are in the repository. The schema still cannot close an energy balance (spot area, wire diameter, latent heat, contact pressure): issue #22. |
+| Repository, lint and tests | [#3](https://github.com/ricktimmis/Stella-Forge/issues/3), [#4](https://github.com/ricktimmis/Stella-Forge/issues/4) | Closed. |
+| Requirements baseline | [#1](https://github.com/ricktimmis/Stella-Forge/issues/1) | Closed. [REQUIREMENTS.md](REQUIREMENTS.md). |
+| Modelling specification | [#2](https://github.com/ricktimmis/Stella-Forge/issues/2) | [modeling_spec.md](modeling_spec.md). |
+| Risk register | [#13](https://github.com/ricktimmis/Stella-Forge/issues/13) | [RISKS.md](RISKS.md). |

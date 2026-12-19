@@ -1,6 +1,6 @@
 # 2. Technical differentiation
 
-Stella Forge is a v0.1 concept at TRL 1. Nothing below claims a measured advantage. It sets out **how the concept differs by design** from metal additive manufacturing that has already been demonstrated for space. Each difference is a hypothesis for the near-term programme to test. Sources are listed in [SOURCES.md](SOURCES.md).
+Stella Forge is a v0.1 concept at TRL 1. Nothing below claims a measured advantage. It sets out **how the concept differs by design** from metal additive manufacturing that has already been demonstrated for space. Each difference is a hypothesis for the near-term programme to test. Sources are listed in [SOURCES.md](SOURCES.md). The baseline for models and the breadboard is the [reference configuration](../../REFERENCE_CONFIGURATION.md). Risks are recorded in [RISKS.md](../../RISKS.md).
 
 ## 2.1 The four design choices [WP §2]
 
@@ -26,5 +26,5 @@ The **thermally closed loop** (pre-heater → deposition → cooler → back to 
 ## 2.3 What is not claimed
 
 - No efficiency, power, deposition-rate, scale or material-property figures. The white paper gives none, and none have been measured.
-- No claim that the heat-recovery loop saves a particular fraction of power. That is the first thing the thermal models and breadboard have to show [WP §3, §7].
+- No claim that the heat-recovery loop saves a particular fraction of power. That is the first thing the thermal models and breadboard have to show [WP §3, §7]. Recovered heat, if the loop works, warms the substrate ahead of the bead. It does not supply the energy that melts the wire. See the reference configuration.
 - No claim of novelty or freedom to operate against patents.

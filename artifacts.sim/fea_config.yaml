@@ -1,5 +1,7 @@
-# FEA Simulation Configuration for Steady-State Printing Phase (Task #1)
-# NOTE: Material constants are estimated based on standard Cr-Steel properties (P1 assumption).
+# FEA input sketch for the steady bead. Not a result.
+# Material constants are estimates for a chromium steel. Boundary values are assumptions.
+# deposition_flux_W_per_mm2 has no spot area, so this file does not close an energy balance.
+# See modeling_spec.md and GitHub issue #22. Do not quote these numbers as performance.
 
 simulation:
   type: "SteadyState"

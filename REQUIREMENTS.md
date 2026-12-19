@@ -19,16 +19,16 @@ This document is the first requirements baseline for Stella Forge. It turns the 
 
 | Group | Meaning |
 | --- | --- |
-| `REQ-PRC` | Process (6) |
+| `REQ-PRC` | Process (8) |
 | `REQ-ENV` | Environment (3) |
 | `REQ-GEO` | Geometry and scale (5) |
-| `REQ-HEAD` | Print head (8) |
-| `REQ-THM` | Thermal (5) |
-| `REQ-SCI` | Science and simulation (9) |
+| `REQ-HEAD` | Print head (9) |
+| `REQ-THM` | Thermal (6) |
+| `REQ-SCI` | Science and simulation (10) |
 | `REQ-OSS` | Open source and modularity (4) |
 | `REQ-CMR` | Commercial and positioning (5) |
 
-There are 45 requirements in this baseline.
+There are 50 requirements in this baseline.
 
 ## How to propose a change
 
@@ -40,8 +40,9 @@ There are 45 requirements in this baseline.
 ## What is not claimed
 
 - No efficiency, power, deposition-rate, scale or material-property figures. The white paper gives none, and none have been measured.
-- No claim that the heat-recovery loop saves any particular fraction of power. That is the first thing the thermal models and breadboard have to show (REQ-THM-002).
-- No claim that the process is stable in vacuum, that cold-welding can be mitigated, or that vapour and spatter can be managed. These are the project's open risks [WP §6].
+- No claim that the heat-recovery loop saves any particular fraction of power. That is the first thing the thermal models and breadboard have to show (REQ-THM-002). The loop is a recuperator between the fresh bead and the substrate ahead. It is not a source of the energy that heats and melts the wire (REQ-THM-006).
+- No claim that the process is stable in vacuum, that cold-welding can be mitigated, or that vapour and spatter can be managed. These are the project's open risks [WP §6], kept in [RISKS.md](RISKS.md).
+- No claim that one contact design can both maximise thermal conductance and avoid cold-welding. That pair is an open design problem (REQ-HEAD-009, RSK-002).
 - No claim that the material is qualified for structural use.
 - No claim of novelty or freedom to operate against patents.
 - The values in `artifacts.sim/fea_config.yaml` are estimates and assumptions. They are not requirements, and they are not measured.
@@ -104,6 +105,24 @@ What the deposition process is and must not rely on.
 - **Basis:** Derived
 - **Status:** Concept (TRL 1), unverified
 - **Verification intent:** Analysis; Test. Window parameters and limits: TBD (to be set by thermal models / breadboard).
+
+### REQ-PRC-007 Electrical feed and return
+
+- **Statement:** The process shall deliver current into the wire through a contact tip, and shall return that current through a contact on the workpiece that is separate from the thermal pads.
+- **Rationale:** Resistive heating needs a closed circuit. A sliding return in vacuum can arc. The material that conducts heat well at a pad is not assumed to be the material that should carry the current.
+- **Source:** Derived from REQ-PRC-002; [REFERENCE_CONFIGURATION.md](REFERENCE_CONFIGURATION.md)
+- **Basis:** Derived
+- **Status:** Concept (TRL 1), unverified
+- **Verification intent:** Inspection (the return is drawn separately from the pads); Test (the return carries current in vacuum). Current and contact design: TBD.
+
+### REQ-PRC-008 Laser optic in the presence of vapour
+
+- **Statement:** The design shall keep metal vapour from depositing on the laser optic to the point that melt-pool control (REQ-PRC-003) is lost.
+- **Rationale:** The laser is the control source. Hard vacuum does not blow the plume away, and vapour can condense on a window. The white paper names vapour and spatter as a risk and does not name the optic. This requirement records that inference.
+- **Source:** Derived from REQ-PRC-003 and REQ-PRC-005; [WP §6]; [REFERENCE_CONFIGURATION.md](REFERENCE_CONFIGURATION.md)
+- **Basis:** Derived
+- **Status:** Concept (TRL 1), unverified
+- **Verification intent:** Test (witness window or optic transmission after a vacuum bead). Protection method and allowed transmission loss: TBD.
 
 ## REQ-ENV: Environment
 
@@ -255,11 +274,20 @@ The conformal three-zone head.
 ### REQ-HEAD-008 Vapour and spatter management
 
 - **Statement:** The design shall manage metal vapour and residual spatter so that they do not compromise contact reliability (REQ-HEAD-006 and REQ-HEAD-007).
-- **Rationale:** Vapour and spatter are listed as a risk. The link to the contact surfaces is the drafter's inference from the head design, so it is for review.
+- **Rationale:** Vapour and spatter are listed as a risk. The link to the contact surfaces is the drafter's inference from the head design, so it is for review. Protection of the laser optic is a separate requirement (REQ-PRC-008).
 - **Source:** [WP §6]; [WP §2 Process Physics Notes]
 - **Basis:** Derived
 - **Status:** Concept (TRL 1), unverified
 - **Verification intent:** Test (breadboard, inspection of contact surfaces after runs); Analysis. Acceptance criterion: TBD.
+
+### REQ-HEAD-009 Conductance and cold-welding designed together
+
+- **Statement:** The project shall treat thermal contact conductance and cold-welding mitigation as one design problem. A change that reduces conductance shall be reported against the heat the pad must carry, and a change that raises conductance shall be reported against the cold-weld risk.
+- **Rationale:** High conductance in vacuum wants clean metal and contact pressure. Those are also the conditions for cold-welding. A coating that prevents welding adds thermal resistance. Writing the two requirements separately would allow a design to satisfy one and silently fail the other.
+- **Source:** Derived from REQ-HEAD-006, REQ-HEAD-007 and REQ-THM-003; [REFERENCE_CONFIGURATION.md](REFERENCE_CONFIGURATION.md); RSK-002
+- **Basis:** Derived
+- **Status:** Concept (TRL 1), unverified
+- **Verification intent:** Analysis; Test (breadboard reports heat flow and surface damage together). Pad material, coating and contact pressure: TBD.
 
 ## REQ-THM: Thermal
 
@@ -304,11 +332,20 @@ The closed-loop heat path and its limits.
 ### REQ-THM-005 Transient behaviour between passes
 
 - **Statement:** The project shall model the transition from deposition to un-clamped travel, and establish the thermal buffer time needed between successive prints, with stated assumptions.
-- **Rationale:** The head moves between phases, and the thermal shock and time lag of the contact pads affect what can be printed next.
-- **Source:** ISSUE_PLAN.md item 2; GitHub issue #7
+- **Rationale:** The head moves between phases, and the thermal shock and time lag of the contact pads affect what can be printed next. Un-clamping between passes is the breadboard simplification in the reference configuration. The flight head (REQ-GEO-003, REQ-HEAD-002) stays in contact and travels. A model shall say which of the two it represents.
+- **Source:** [ISSUE_PLAN.md](ISSUE_PLAN.md) (deposition-to-travel transient); GitHub issue #7
 - **Basis:** Derived
 - **Status:** Concept (TRL 1), unverified
 - **Verification intent:** Analysis (transient model). Buffer time: TBD (to be set by thermal models / breadboard).
+
+### REQ-THM-006 Recuperator accounting
+
+- **Statement:** Analyses of the heat-recovery loop shall treat it as a recuperator that moves heat from the hotter fresh bead to the cooler substrate ahead. They shall report recovered power against preheat level, and they shall keep the energy required to heat and melt the wire as a separate account that the loop does not supply.
+- **Rationale:** A passive heat path runs from hot to cold, which is the direction from the cooler to the pre-heater. The difference shrinks as the substrate is preheated, so a single efficiency hides the result. Counting recovered heat as melt energy would overstate the power saving.
+- **Source:** Derived from REQ-THM-001 and REQ-THM-002; [REFERENCE_CONFIGURATION.md](REFERENCE_CONFIGURATION.md)
+- **Basis:** Derived
+- **Status:** Concept (TRL 1), unverified
+- **Verification intent:** Analysis (issue #8). Recovered power and melt power: TBD. No fraction is claimed.
 
 ## REQ-SCI: Science and simulation
 
@@ -317,7 +354,7 @@ How the concept is examined and what evidence is kept.
 ### REQ-SCI-001 Single-bead thermal models
 
 - **Statement:** The project shall produce thermal models of a single bead on a curved substrate, covering steady-state and transient cases.
-- **Rationale:** Detailed thermal models of a single bead are the first of the technical next steps in the white paper, and roadmap step 3.
+- **Rationale:** Detailed thermal models of a single bead are the first of the technical next steps in the white paper, and roadmap step 3. The modelling specification runs a straight bead first, because curvature is a small correction at centimetre scale, and then the curved substrate this requirement names.
 - **Source:** [WP §7]; [README, Roadmap step 3]; GitHub issues #6 and #7
 - **Basis:** Stated
 - **Status:** Concept (TRL 1), unverified
@@ -395,6 +432,15 @@ How the concept is examined and what evidence is kept.
 - **Status:** Concept (TRL 1), unverified
 - **Verification intent:** Analysis. Mass and launch assumptions: TBD.
 
+### REQ-SCI-010 Single reference configuration
+
+- **Statement:** The project shall keep one reference configuration that names the baseline alloy, the head contacts, the energy inputs and the breadboard simplifications used for the first models and tests. A model, test or proposal shall say whether it follows that configuration or how it departs from it.
+- **Rationale:** Without one configuration, a straight coupon with copper clamps and a traveling three-zone head are easy to model as if they were the same machine.
+- **Source:** [REFERENCE_CONFIGURATION.md](REFERENCE_CONFIGURATION.md); [modeling_spec.md](modeling_spec.md)
+- **Basis:** Derived
+- **Status:** Concept (TRL 1), unverified
+- **Verification intent:** Inspection (review of model and test descriptions against the reference configuration).
+
 ## REQ-OSS: Open source and modularity
 
 How the project is built and shared.
@@ -421,7 +467,7 @@ How the project is built and shared.
 
 - **Statement:** The project shall define an open schema for material inputs, boundary conditions and results, so contributors can use the models without recreating data structures.
 - **Rationale:** A shared format lets contributors work on the models without copying each other's data structures.
-- **Source:** ISSUE_PLAN.md item 4; GitHub issue #5
+- **Source:** [ISSUE_PLAN.md](ISSUE_PLAN.md) (open data schema); GitHub issue #5
 - **Basis:** Derived
 - **Status:** Concept (TRL 1), unverified
 - **Verification intent:** Test (schema validation of configuration files); Inspection.
@@ -489,3 +535,4 @@ What the project needs in order to be taken seriously by funders and partners. T
 | Version | Date | Change |
 | --- | --- | --- |
 | 0.1 | December 2026 | First baseline, drafted for design authority review (GitHub issue #1). |
+| 0.2 | December 2026 | Derived requirements for the electrical return (REQ-PRC-007), the laser optic (REQ-PRC-008), conductance and cold-welding as one problem (REQ-HEAD-009), recuperator accounting (REQ-THM-006), and a single reference configuration (REQ-SCI-010). Rationale clarified for the straight-bead-first model and for un-clamping as a breadboard state. |

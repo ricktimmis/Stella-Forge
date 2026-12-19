@@ -79,9 +79,11 @@ Stella Forge is at **TRL 1** (basic principles). The near-term programme takes i
 | 4 | **Contact-head breadboard** in a vacuum chamber, covering contact and heat-recovery path | 🔜 Planned |
 | 5 | **Small curved demonstrator prints**, centimetre to decimetre scale | 🔜 Planned |
 
+Roadmap step 3 starts with a straight bead. The curved substrate follows. Both are specified in the [modelling specification](modeling_spec.md), against the [reference configuration](REFERENCE_CONFIGURATION.md).
+
 Further out, the white paper describes a robotic free-flying or station-mounted printer producing modular curved structural elements, integration with existing in-orbit servicing vehicles, and orbital production of larger shells and pressure vessels. The concept is deliberately modular, so software, control algorithms, head mechanics and process data can advance independently.
 
-Known risks that the programme exists to test include contact reliability and cold-welding in vacuum, metal vapour and spatter, heat rejection at larger scales, and material qualification for structural use.
+The risks the programme exists to test are recorded in [RISKS.md](RISKS.md). They include contact reliability and cold-welding in vacuum, the conflict between contact conductance and cold-weld mitigation, the electrical return, metal vapour and spatter, contamination of the laser optic, heat rejection beyond demonstrator scale, material qualification, and feedstock mass.
 
 ## Get involved
 
@@ -98,17 +100,22 @@ Please start with the **[contribution guidelines](CONTRIBUTING.md)**. If you hav
 
 **Good places to begin**
 
-- The [issue plan](ISSUE_PLAN.md) breaks the thermal modelling and project infrastructure into pieces that are suitable for community contribution (steady-state and transient FEA models, heat-loop validation, an open data schema, and repository set-up).
-- The [simulation configuration and scripts](artifacts.sim/) hold the first steady-state setup.
+- The [reference configuration](REFERENCE_CONFIGURATION.md) names the baseline alloy, the head contacts and the breadboard simplifications. The [modelling specification](modeling_spec.md) says how the first bead models represent them. The [risk register](RISKS.md) records what those models and tests are for.
+- The [issue plan](ISSUE_PLAN.md) points at the open GitHub issues for the bead models and the heat-recovery loop.
+- The [simulation configuration](artifacts.sim/) holds the first input sketch. Its values are estimates and assumptions.
 - The [partnering documents](docs/partnering/) summarise the concept, how it differs by design from earlier work, and the collaboration modes, with [sources](docs/partnering/SOURCES.md).
 
 ## Repository guide
 
 | Path | What is in it |
 | --- | --- |
-| [`VISION.md`](VISION.md) | The long-term, futuristic vision and mission |
+| [`VISION.md`](VISION.md) | The long-term aspiration. It is not the near-term programme. |
+| [`REQUIREMENTS.md`](REQUIREMENTS.md) | Numbered requirements baseline |
+| [`REFERENCE_CONFIGURATION.md`](REFERENCE_CONFIGURATION.md) | Baseline alloy, head, contacts and breadboard simplification |
+| [`modeling_spec.md`](modeling_spec.md) | Single-bead thermal modelling specification |
+| [`RISKS.md`](RISKS.md) | Risk register |
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) | How to contribute |
-| [`ISSUE_PLAN.md`](ISSUE_PLAN.md) | Candidate modelling and infrastructure issues |
+| [`ISSUE_PLAN.md`](ISSUE_PLAN.md) | Where the early plan items went, and which description wins if they disagree |
 | [`artifacts.sim/`](artifacts.sim/) | Simulation configuration, results script and the open data schema |
 | [`src/stella_forge/`](src/stella_forge/) | Python package for simulation and tooling code |
 | [`tests/`](tests/) | Automated tests, run with pytest |
