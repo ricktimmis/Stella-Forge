@@ -13,6 +13,8 @@ Stella Forge is a v0.1 concept at TRL 1. Nothing below claims a measured advanta
 
 The **thermally closed loop** (pre-heater → deposition → cooler → back to pre-heater) is the central idea. The geometry constraint is what makes continuous contact, and therefore the loop, practical.
 
+**Arc-transfer spatter is designed out.** Common MIG and MAG spatter is made by carrying molten metal across an electrical plasma: a short-circuit bridge re-strikes, or a globular drop is flung by the arc. Stella Forge does not transfer metal that way. The wire is heated resistively and joins a liquid bridge held by the laser. There is no arc column in the deposition zone (REQ-PRC-009). This has not been measured. It does not mean the process makes no ejected metal. A pool that boils, or a bridge that snaps, can still throw droplets (RSK-004, RSK-010). The space printers compared below are already laser or electron-beam processes, so this difference is against arc welding, not against those printers. A bench-language account is in [For welders and hands-on engineers](../for-welders.md).
+
 ## 2.2 How it compares with demonstrated approaches (public sources)
 
 | Approach | What is publicly documented | How Stella Forge differs by design |
@@ -27,4 +29,5 @@ The **thermally closed loop** (pre-heater → deposition → cooler → back to 
 
 - No efficiency, power, deposition-rate, scale or material-property figures. The white paper gives none, and none have been measured.
 - No claim that the heat-recovery loop saves a particular fraction of power. That is the first thing the thermal models and breadboard have to show [WP §3, §7]. Recovered heat, if the loop works, warms the substrate ahead of the bead. It does not supply the energy that melts the wire. See the reference configuration.
+- No claim that the absence of an arc has been shown to eliminate ejected metal. Arc-transfer spatter is absent by design. Droplets from a boiling pool or a snapped bridge are still an open question.
 - No claim of novelty or freedom to operate against patents.

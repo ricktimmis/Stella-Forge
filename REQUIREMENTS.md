@@ -19,7 +19,7 @@ This document is the first requirements baseline for Stella Forge. It turns the 
 
 | Group | Meaning |
 | --- | --- |
-| `REQ-PRC` | Process (8) |
+| `REQ-PRC` | Process (9) |
 | `REQ-ENV` | Environment (3) |
 | `REQ-GEO` | Geometry and scale (5) |
 | `REQ-HEAD` | Print head (9) |
@@ -28,7 +28,7 @@ This document is the first requirements baseline for Stella Forge. It turns the 
 | `REQ-OSS` | Open source and modularity (4) |
 | `REQ-CMR` | Commercial and positioning (5) |
 
-There are 50 requirements in this baseline.
+There are 51 requirements in this baseline.
 
 ## How to propose a change
 
@@ -41,7 +41,7 @@ There are 50 requirements in this baseline.
 
 - No efficiency, power, deposition-rate, scale or material-property figures. The white paper gives none, and none have been measured.
 - No claim that the heat-recovery loop saves any particular fraction of power. That is the first thing the thermal models and breadboard have to show (REQ-THM-002). The loop is a recuperator between the fresh bead and the substrate ahead. It is not a source of the energy that heats and melts the wire (REQ-THM-006).
-- No claim that the process is stable in vacuum, that cold-welding can be mitigated, or that vapour and spatter can be managed. These are the project's open risks [WP §6], kept in [RISKS.md](RISKS.md).
+- No claim that the process is stable in vacuum, that cold-welding can be mitigated, or that vapour and spatter can be managed. These are the project's open risks [WP §6], kept in [RISKS.md](RISKS.md). Arc-transfer spatter, of the kind made by carrying metal across a MIG plasma, is absent by design (REQ-PRC-009). That is not a claim that a boiling pool or a snapped bridge throws no metal.
 - No claim that one contact design can both maximise thermal conductance and avoid cold-welding. That pair is an open design problem (REQ-HEAD-009, RSK-002).
 - No claim that the material is qualified for structural use.
 - No claim of novelty or freedom to operate against patents.
@@ -73,7 +73,7 @@ What the deposition process is and must not rely on.
 ### REQ-PRC-003 Low-power laser for melt-pool control
 
 - **Statement:** The process shall use a low-power laser to control the melt pool and to keep the liquid bridge between wire and workpiece stable.
-- **Rationale:** The laser is for control, not bulk melting. What counts as "low power" is not defined in the white paper.
+- **Rationale:** The laser is for control, not bulk melting. It holds the liquid bridge so the wire can join the bead without crossing an electrical arc (REQ-PRC-009). What counts as "low power" is not defined in the white paper.
 - **Source:** [WP §2 Process Architecture]; [partnering/02 §2.1]
 - **Basis:** Stated
 - **Status:** Concept (TRL 1), unverified
@@ -91,11 +91,11 @@ What the deposition process is and must not rely on.
 ### REQ-PRC-005 Peak temperature limit
 
 - **Statement:** The process shall keep peak temperatures below the regimes that produce significant metal vapour or spatter.
-- **Rationale:** Vacuum removes oxidation but raises evaporation rates, so the process window has to stay clear of significant vapour and spatter.
+- **Rationale:** Vacuum removes oxidation but raises evaporation rates, so the process window has to stay clear of significant vapour and spatter. The model expresses the liquid bead as a temperature window: above the liquidity point (`melting_point_K`) and below the boiling point (`boiling_point_K`). The boiling point is an upper bound, not a target. In hard vacuum, unacceptable evaporation can begin below it, and that tighter limit is still TBD.
 - **Source:** [WP §2 Process Physics Notes]; [WP §6]
 - **Basis:** Stated
 - **Status:** Concept (TRL 1), unverified
-- **Verification intent:** Analysis (thermal models); Test (breadboard). Temperature limit per alloy: TBD (to be set by thermal models / breadboard).
+- **Verification intent:** Analysis (thermal models report peak puddle temperature against `melting_point_K` and `boiling_point_K`); Test (breadboard). Vacuum vapour-limit temperature inside that window, per alloy: TBD (to be set by thermal models / breadboard).
 
 ### REQ-PRC-006 Defined process window
 
@@ -123,6 +123,15 @@ What the deposition process is and must not rely on.
 - **Basis:** Derived
 - **Status:** Concept (TRL 1), unverified
 - **Verification intent:** Test (witness window or optic transmission after a vacuum bead). Protection method and allowed transmission loss: TBD.
+
+### REQ-PRC-009 No arc transfer of metal
+
+- **Statement:** The process shall join the wire to the workpiece through a laser-held liquid bridge, and shall not transfer metal across an electrical plasma arc.
+- **Rationale:** Spatter in MIG and MAG is produced by carrying molten metal across an arc: short-circuit re-strike, globular detachment, arc pressure and electromagnetic pinch. Those mechanisms are absent if the deposition zone has no arc column. Droplets from vapour recoil, or from a bridge that snaps, are different mechanisms and remain open (REQ-PRC-004, REQ-PRC-005). A fault arc at a broken electrical return is also different (REQ-PRC-007).
+- **Source:** Derived from REQ-PRC-002 and REQ-PRC-003; [docs/for-welders.md](docs/for-welders.md)
+- **Basis:** Derived
+- **Status:** Concept (TRL 1), unverified
+- **Verification intent:** Inspection (no arc column in the deposition zone); Test (observation of the bridge in vacuum). This is not a claim that ejected metal is zero.
 
 ## REQ-ENV: Environment
 
@@ -536,3 +545,5 @@ What the project needs in order to be taken seriously by funders and partners. T
 | --- | --- | --- |
 | 0.1 | December 2026 | First baseline, drafted for design authority review (GitHub issue #1). |
 | 0.2 | December 2026 | Derived requirements for the electrical return (REQ-PRC-007), the laser optic (REQ-PRC-008), conductance and cold-welding as one problem (REQ-HEAD-009), recuperator accounting (REQ-THM-006), and a single reference configuration (REQ-SCI-010). Rationale clarified for the straight-bead-first model and for un-clamping as a breadboard state. |
+| 0.3 | December 2026 | Derived requirement REQ-PRC-009: metal joins through the laser-held bridge and is not transferred across an electrical arc. Arc-transfer spatter is designed out. Vapour recoil and a snapped bridge remain open. |
+| 0.4 | December 2026 | Puddle temperature window. `boiling_point_K` is the upper bound and `melting_point_K` is the liquidity point. The vacuum vapour limit inside that window remains TBD. |

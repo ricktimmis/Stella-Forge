@@ -43,7 +43,7 @@ Stella Forge deliberately does one thing: it prints **curved shells** (spherical
 | Design choice | What it means |
 | --- | --- |
 | **Wire only** | No powder to contain in microgravity, no flux, no shielding gas to carry. |
-| **Resistive heat plus a low-power laser** | Joule heating of the wire does the bulk of the work. A low-power laser controls the melt pool and keeps the liquid bridge between wire and workpiece stable. |
+| **Resistive heat plus a low-power laser** | Joule heating of the wire does the bulk of the work. A low-power laser holds a small liquid bead and the bridge to the wire. Metal is not transferred across an electrical arc, so MIG arc-spatter is not part of this process. A boiling pool or a snapped bridge can still throw a droplet. |
 | **Conformal three-zone head** | A head that wraps or follows the curved surface: a contact **pre-heater**, a **deposition zone** and a contact **cooler**. The head moves pre-heater first, so the cooler trails over the freshly deposited bead. |
 | **Closed-loop heat recovery** | Heat extracted by the cooler is passed back to the pre-heater, by heat pipe, conductive path or small loop, reducing the net power drawn from the solar arrays. |
 | **Curved shapes only** | No sharp corners, simpler tool paths, fewer residual-stress concentrations and continuous contact between head and workpiece. |
@@ -100,6 +100,7 @@ Please start with the **[contribution guidelines](CONTRIBUTING.md)**. If you hav
 
 **Good places to begin**
 
+- [For welders and hands-on engineers](docs/for-welders.md) says what the moving bead is, in bench language, and works a shop-sized illustration. The numbers there are assumptions, not results.
 - The [reference configuration](REFERENCE_CONFIGURATION.md) names the baseline alloy, the head contacts and the breadboard simplifications. The [modelling specification](modeling_spec.md) says how the first bead models represent them. The [risk register](RISKS.md) records what those models and tests are for.
 - The [issue plan](ISSUE_PLAN.md) points at the open GitHub issues for the bead models and the heat-recovery loop.
 - The [simulation configuration](artifacts.sim/) holds the first input sketch. Its values are estimates and assumptions.
@@ -113,6 +114,7 @@ Please start with the **[contribution guidelines](CONTRIBUTING.md)**. If you hav
 | [`REQUIREMENTS.md`](REQUIREMENTS.md) | Numbered requirements baseline |
 | [`REFERENCE_CONFIGURATION.md`](REFERENCE_CONFIGURATION.md) | Baseline alloy, head, contacts and breadboard simplification |
 | [`modeling_spec.md`](modeling_spec.md) | Single-bead thermal modelling specification |
+| [`docs/for-welders.md`](docs/for-welders.md) | The same bead, in bench language, for hands-on engineers |
 | [`RISKS.md`](RISKS.md) | Risk register |
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) | How to contribute |
 | [`ISSUE_PLAN.md`](ISSUE_PLAN.md) | Where the early plan items went, and which description wins if they disagree |
@@ -164,7 +166,7 @@ Lint and formatting settings live in `pyproject.toml`. Please make sure `ruff ch
 Simulation inputs and results share one open format, defined in [`artifacts.sim/data_schema.yaml`](artifacts.sim/data_schema.yaml) as JSON Schema (draft 2020-12). It covers:
 
 - **`simulation`**: the analysis type, the feature being modelled and its geometry
-- **`material_properties`**: density, specific heat, thermal conductivity and melting point
+- **`material_properties`**: density, specific heat, thermal conductivity, liquidity point and boiling point. The puddle temperature has to sit strictly between those two temperatures.
 - **`boundary_conditions`**: deposition heat flux, substrate coupling, emissivity and sink temperature
 - **`results`** (optional): the temperature profile along the feature and the maximum sustained print velocity
 

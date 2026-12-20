@@ -54,13 +54,37 @@ def validate(data: Any, schema: dict[str, Any] | None = None, source: str | None
     example ``boundary_conditions.external_emissivity: 1.5 is greater than the maximum of 1``.
     """
     validator = Draft202012Validator(schema if schema is not None else load_schema())
-    errors = sorted(validator.iter_errors(data), key=lambda error: list(error.absolute_path))
-    if errors:
-        messages = [
-            f"{'.'.join(str(part) for part in error.absolute_path) or '<root>'}: {error.message}"
-            for error in errors
-        ]
+    schema_errors = sorted(validator.iter_errors(data), key=lambda error: list(error.absolute_path))
+    messages = [
+        f"{'.'.join(str(part) for part in error.absolute_path) or '<root>'}: {error.message}"
+        for error in schema_errors
+    ]
+    messages.extend(_puddle_window_errors(data))
+    if messages:
         raise SchemaValidationError(messages, source)
+
+
+def _puddle_window_errors(data: Any) -> list[str]:
+    """The puddle is liquid only between the liquidity point and the boiling point."""
+    if not isinstance(data, dict):
+        return []
+    material = data.get("material_properties")
+    if not isinstance(material, dict):
+        return []
+    liquidity = material.get("melting_point_K")
+    boiling = material.get("boiling_point_K")
+    if not _is_number(liquidity) or not _is_number(boiling):
+        return []
+    if boiling <= liquidity:
+        return [
+            "material_properties: boiling_point_K must be greater than melting_point_K "
+            "so the puddle has a liquid range"
+        ]
+    return []
+
+
+def _is_number(value: Any) -> bool:
+    return isinstance(value, (int, float)) and not isinstance(value, bool)
 
 
 def load_config(path: str | Path, schema: dict[str, Any] | None = None) -> dict[str, Any]:

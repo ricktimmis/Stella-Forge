@@ -4,7 +4,7 @@
 
 This is the single configuration that thermal models, the vacuum breadboard and design arguments use, unless a study says how it departs from it. It is a concept definition at TRL 1. No value in it has been measured, and none is a performance claim.
 
-The numbered requirements are in [REQUIREMENTS.md](REQUIREMENTS.md). This file says which physical arrangement those requirements refer to. [modeling_spec.md](modeling_spec.md) says how the first models represent it.
+The numbered requirements are in [REQUIREMENTS.md](REQUIREMENTS.md). This file says which physical arrangement those requirements refer to. [modeling_spec.md](modeling_spec.md) says how the first models represent it. [For welders and hands-on engineers](docs/for-welders.md) says the same arrangement in bench language.
 
 ## Near-term product
 
@@ -27,7 +27,7 @@ The head travels pre-heater first along the workpiece.
 | Zone | What it does | What it is not |
 | --- | --- | --- |
 | 1. Pre-heater | Contact pads warm the substrate ahead of the bead by conduction. | Not a radiant heater, and not the electrical return. |
-| 2. Deposition | Resistive heating of the wire does the bulk of the melting. A low-power laser holds the melt pool and the liquid bridge. | Not a high-power laser that melts the wire on its own, and not an electron beam. Electron-beam freeform fabrication remains the comparison in [docs/partnering/02-technical-differentiation.md](docs/partnering/02-technical-differentiation.md). |
+| 2. Deposition | Resistive heating of the wire does the bulk of the melting. A low-power laser holds the melt pool and the liquid bridge. Metal joins the bead through that bridge. | Not an electrical welding arc, so arc-transfer spatter is not part of the process (REQ-PRC-009). Not a high-power laser that melts the wire on its own, and not an electron beam. Electron-beam freeform fabrication remains the comparison in [docs/partnering/02-technical-differentiation.md](docs/partnering/02-technical-differentiation.md). |
 | 3. Cooler | Contact pads trail on the fresh bead and extract heat, to set the cooling rate. | Not a refrigerator. It is the hot side of the recuperator. |
 
 Current enters the wire through a contact tip ahead of the melt. It returns through a separate contact on the workpiece. The thermal pads do not carry that current. A sliding return in vacuum can arc, and the pad material that conducts heat well is not automatically the material that should carry current (REQ-PRC-007).
@@ -66,7 +66,7 @@ No figures exist yet. The studies have to produce these, each labelled as simula
 - Travel speed and peak temperature for the baseline alloy.
 - Heat flow through the pre-heater pads and the cooler pads.
 - Recovered power against preheat level, beside a no-recovery case.
-- Whether the peak stays clear of significant vapour and spatter.
+- Whether the peak puddle temperature stays above the liquidity point and below the boiling point in the input file. The boiling point is a ceiling. In vacuum the useful limit is lower, and that tighter value is not yet set.
 - Evidence of cold-welding, galling or arcing at the contacts after repeated motion in vacuum.
 
 ## Departures

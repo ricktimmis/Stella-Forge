@@ -68,6 +68,7 @@ $defs:
       - specific_heat_J_kgK
       - thermal_conductivity_W_mK
       - melting_point_K
+      - boiling_point_K
     additionalProperties: false
     properties:
       material:
@@ -86,7 +87,19 @@ $defs:
         description: "Thermal conductivity (k), in W/(m K)."
       melting_point_K:
         $ref: "#/$defs/positive_number"
-        description: "Melting point (Tm), in kelvin."
+        description: >-
+          Liquidity point of the puddle (T_liquid), in kelvin. The puddle is fully
+          liquid only above this temperature. For an alloy this is the liquidus.
+          A single estimated melting point stands in until solidus and liquidus
+          are cited separately. Must be below boiling_point_K.
+      boiling_point_K:
+        $ref: "#/$defs/positive_number"
+        description: >-
+          Upper bound on puddle temperature (T_boil), in kelvin. The peak puddle
+          temperature must stay below this. A 1-atmosphere boiling point places
+          the top of the liquid range. In hard vacuum, unacceptable evaporation
+          can begin at a lower temperature. That tighter limit, when cited, replaces
+          this ceiling and must remain below it. Must be above melting_point_K.
 
   boundary_conditions:
     type: object
