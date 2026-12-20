@@ -96,7 +96,7 @@ Stella Forge is an open seed, not a finished process. There is room for many kin
 | **An engineer, maker or contributor** | Refine the simulations, improve the documentation, or review the literature. |
 | **Part of a space or simulation community** | Follow progress, give feedback and help spread the word. |
 
-Please start with the **[contribution guidelines](CONTRIBUTING.md)**. If you have a larger idea, open a proposal. [VISION.md](VISION.md) is the long-term, futuristic vision; the near-term programme is the curved-shell work described above.
+Please start with the **[contribution guidelines](CONTRIBUTING.md)**. If you have a larger idea, open a proposal. [VISION.md](VISION.md) is the long-term, futuristic vision; the near-term programme is the curved-shell work described above. [Forging the Dream](docs/forging-the-dream.md) is a draft promise that the people who build the work hold a stake in it. It is not yet in force, it has no price, and it does not change the licence.
 
 **Good places to begin**
 
@@ -114,6 +114,7 @@ Please start with the **[contribution guidelines](CONTRIBUTING.md)**. If you hav
 | [`REFERENCE_CONFIGURATION.md`](REFERENCE_CONFIGURATION.md) | Baseline alloy, head, contacts and breadboard simplification |
 | [`modeling_spec.md`](modeling_spec.md) | Single-bead thermal modelling specification |
 | [`RISKS.md`](RISKS.md) | Risk register |
+| [`docs/forging-the-dream.md`](docs/forging-the-dream.md) | Draft promise of shared ownership. Not yet in force. |
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) | How to contribute |
 | [`ISSUE_PLAN.md`](ISSUE_PLAN.md) | Where the early plan items went, and which description wins if they disagree |
 | [`artifacts.sim/`](artifacts.sim/) | Simulation configuration, results script and the open data schema |

@@ -41,6 +41,8 @@ Look for issues labelled `good first issue` or `help wanted`.
 
 By contributing you agree that your contribution is licensed under the [Apache License 2.0](LICENSE), as set out in section 5 of the licence.
 
+[Forging the Dream](docs/forging-the-dream.md) is a draft promise that merged work can earn a non-voting stake, and that a voting stake stays scarce. It is not yet in force. Contributing does not buy a share, and it is not a wage. The licence above applies whether or not that draft is later adopted.
+
 ## Conduct
 
 Everyone taking part is expected to follow our [Code of Conduct](CODE_OF_CONDUCT.md). Reports may be sent to stella@timmisun.limited.
